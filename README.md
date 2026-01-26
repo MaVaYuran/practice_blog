@@ -1,16 +1,29 @@
-# React + Vite
+Области хранения данных:
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+- база данных json-server
+  -BFF
+  -redux-store
 
-Currently, two official plugins are available:
+Сущности:
+-пользователь: БД(список пользователей), BFF(сессия текущего) redux-store(отображение в браузере)
+-роль: БД(список ролей), BFF(сессия пользователя с ролью) redux-store(использование на клиенте)
+-статья: БД(список статей), redux-store(отображение в браузере))
+-комментарий: БД(список комментариев), redux-store(отображение в браузере))
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Таблицы БД:
 
-## React Compiler
+- пользователи - users: id/login/password/registered_at/ role_id
+- роли - roles: id/name
+- статьи - posts: id/title/image_url/content/published_at
+- комментарий - comments: id/author_id/post_id/content
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Схема состояния на BFF:
 
-## Expanding the ESLint configuration
+- сессия текущего пользователя: login/password/role
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Схема на redux-store(на клиенте):
+
+- user: id/login/roleId
+- posts: массив post: id/title/ imageURL/publishedAt/ commentsCount
+- post: id/title/ imageURL / content / publishedAt / comments: массив comment: id/ author /content / publishedAt
+- users: array user: id/ login / registeredAt/ role
