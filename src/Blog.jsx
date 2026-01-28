@@ -1,0 +1,41 @@
+import { useState } from 'react';
+import { Route, Routes } from 'react-router';
+import styled from 'styled-components';
+
+const Content = styled.div`
+	padding: 120px 0;
+`;
+
+const H2 = styled.h2`
+	text-align: center;
+`;
+
+const Header = () => {
+	return <div>Header</div>;
+};
+const Footer = () => {
+	return <div>Footer</div>;
+};
+
+function Blog() {
+	return (
+		<>
+			<Header />
+			<Content>
+				<H2>Blog content</H2>
+				<Routes>
+					<Route path="/" element={<div>Главная</div>} />
+					<Route path="/login" element={<div>Авторизация</div>} />
+					<Route path="/register" element={<div>Регистрация</div>} />
+					<Route path="/users" element={<div>Пользователи</div>} />
+					<Route path="/post" element={<div>Статья новая</div>} />
+					<Route path="/post/:postId" element={<div>Статья</div>} />
+					<Route path="*" element={<div>Error</div>} />
+				</Routes>
+			</Content>
+			<Footer />
+		</>
+	);
+}
+
+export default Blog;
