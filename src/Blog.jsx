@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Route, Routes } from 'react-router';
 import styled from 'styled-components';
+import { Header } from './components/header/Header';
 
 const Content = styled.div`
 	padding: 120px 0;
@@ -10,16 +11,23 @@ const H2 = styled.h2`
 	text-align: center;
 `;
 
-const Header = () => {
-	return <div>Header</div>;
-};
+const AppColumn = styled.div`
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	width: 1000px;
+	margin: 0 auto;
+	min-height: 100%;
+	background-color: #efefef;
+`;
+
 const Footer = () => {
 	return <div>Footer</div>;
 };
 
 function Blog() {
 	return (
-		<>
+		<AppColumn>
 			<Header />
 			<Content>
 				<H2>Blog content</H2>
@@ -34,7 +42,7 @@ function Blog() {
 				</Routes>
 			</Content>
 			<Footer />
-		</>
+		</AppColumn>
 	);
 }
 
