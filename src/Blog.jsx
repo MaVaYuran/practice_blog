@@ -1,7 +1,6 @@
-import { useState } from 'react';
 import { Route, Routes } from 'react-router';
 import styled from 'styled-components';
-import { Header } from './components/header/Header';
+import { Header, Footer } from './components';
 
 const Content = styled.div`
 	padding: 120px 0;
@@ -20,10 +19,6 @@ const AppColumn = styled.div`
 	min-height: 100%;
 	background-color: #efefef;
 `;
-
-const Footer = () => {
-	return <div>Footer</div>;
-};
 
 function Blog() {
 	return (
