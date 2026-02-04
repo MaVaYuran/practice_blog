@@ -1,7 +1,6 @@
-import React from 'react';
-import styled from 'styled-components';
 import { Icon } from '../../icon/Icon';
 import { Link } from 'react-router';
+import styled from 'styled-components';
 
 const LargeText = styled.div`
 	font-size: 48px;
