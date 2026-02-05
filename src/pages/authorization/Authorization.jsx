@@ -2,15 +2,16 @@ import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { server } from '../../BFF';
-import { useEffect, useState } from 'react';
-import { Button, Input } from '../../components';
+import { useState } from 'react';
+import { Button, Input, AuthFormError } from '../../components';
 import { Link } from 'react-router';
-import styled from 'styled-components';
 import { setUser } from '../../actions';
-import { useDispatch, useSelector, useStore } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { selectUserRole } from '../../selectors';
 import { ROLE } from '../../BFF/constants/role';
 import { Navigate } from 'react-router';
+import { useResetForm } from '../../hooks/use-reset-form';
+import styled from 'styled-components';
 
 const authFormSchema = yup.object().shape({
 	login: yup
@@ -59,19 +60,9 @@ export const AuthorizationContainer = ({ className }) => {
 
 	const [serverError, setServerError] = useState(null);
 	const dispatch = useDispatch();
-	const store = useStore();
 	const roleId = useSelector(selectUserRole);
 
-	useEffect(() => {
-		let currentWasLogout = store.getState().app.wasLogout;
-
-		return store.subscribe(() => {
-			let previuosWasLogout = currentWasLogout;
-			currentWasLogout = store.getState().app.wasLogout;
-
-			if (previuosWasLogout !== currentWasLogout) reset();
-		});
-	}, [reset, store]);
+	useResetForm(reset);
 
 	const onSubmit = ({ login, password }) => {
 		server.authorize(login, password).then(({ error, res }) => {
@@ -109,7 +100,7 @@ export const AuthorizationContainer = ({ className }) => {
 				<Button type="submit" disabled={!!formError}>
 					Авторизоваться
 				</Button>
-				{errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
+				{errorMessage && <AuthFormError>{errorMessage}</AuthFormError>}
 				<StyledLink to="/register">Зарегистрироваться</StyledLink>
 			</form>
 		</div>
