@@ -7,7 +7,7 @@ import { Button, Input, AuthFormError } from '../../components';
 import { server } from '../../BFF';
 import { useDispatch, useSelector } from 'react-redux';
 import { setUser } from '../../actions';
-import { ROLE } from '../../BFF/constants/role';
+import { ROLE } from '../../constants/role';
 import { Navigate } from 'react-router';
 import { selectUserRole } from '../../selectors';
 import { useResetForm } from '../../hooks/use-reset-form';

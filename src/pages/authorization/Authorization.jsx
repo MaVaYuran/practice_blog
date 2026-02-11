@@ -8,7 +8,7 @@ import { Link } from 'react-router';
 import { setUser } from '../../actions';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectUserRole } from '../../selectors';
-import { ROLE } from '../../BFF/constants/role';
+import { ROLE } from '../../constants/role';
 import { Navigate } from 'react-router';
 import { useResetForm } from '../../hooks/use-reset-form';
 import styled from 'styled-components';

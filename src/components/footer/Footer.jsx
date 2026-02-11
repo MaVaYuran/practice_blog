@@ -1,24 +1,21 @@
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
-const accessKey = import.meta.env.VITE_YANDEX_WEATHER_KEY;
+const accessKey = import.meta.env.VITE_OPENWEATHER_KEY;
 
 const FooterContainer = ({ className }) => {
 	const [temp, setTemp] = useState('');
 	const [city, setCity] = useState('');
 	const [condition, setCondition] = useState('');
 	useEffect(() => {
-		fetch('https://api.weather.yandex.ru/v2/forecast?lat=53.9000&lon=27.3400', {
-			headers: {
-				'X-Yandex-Weather-Key': accessKey,
-				'Accept-Language': 'ru-RU',
-			},
-		})
+		fetch(
+			`https://api.openweathermap.org/data/2.5/weather?lat=53.9&lon=27.5667&appid=${accessKey}&units=metric&lang=ru`,
+		)
 			.then((response) => response.json())
 			.then((json) => {
-				setTemp(json.fact.temp);
-				setCity(json.info.tzinfo.name);
-				setCondition(json.fact.condition);
+				setTemp(Math.round(json.main.temp));
+				setCity(json.name);
+				setCondition(json.weather[0].description);
 			});
 	}, []);
 

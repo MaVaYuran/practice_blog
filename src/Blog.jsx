@@ -1,14 +1,10 @@
 import { Route, Routes } from 'react-router';
 import { Header, Footer } from './components';
-import { Authorization, Registration } from './pages';
+import { Authorization, Registration, Users } from './pages';
 import styled from 'styled-components';
 
-const Content = styled.div`
+const Page = styled.div`
 	padding: 120px 0;
-`;
-
-const H2 = styled.h2`
-	text-align: center;
 `;
 
 const AppColumn = styled.div`
@@ -25,17 +21,17 @@ function Blog() {
 	return (
 		<AppColumn>
 			<Header />
-			<Content>
+			<Page>
 				<Routes>
 					<Route path="/" element={<div>Главная</div>} />
 					<Route path="/login" element={<Authorization />} />
 					<Route path="/register" element={<Registration />} />
-					<Route path="/users" element={<div>Пользователи</div>} />
+					<Route path="/users" element={<Users />} />
 					<Route path="/post" element={<div>Статья новая</div>} />
 					<Route path="/post/:postId" element={<div>Статья</div>} />
 					<Route path="*" element={<div>Error</div>} />
 				</Routes>
-			</Content>
+			</Page>
 			<Footer />
 		</AppColumn>
 	);
