@@ -2,10 +2,11 @@ import { getRoles } from '../api';
 import { ROLE } from '../constants/role';
 import { sessions } from '../sessions';
 
-export const fetchRoles = async (userSession) => {
+export const fetchRoles = async (hash) => {
 	const accessRoles = [ROLE.ADMIN];
+	const access = sessions.access(hash, accessRoles);
 
-	if (!sessions.access(userSession, accessRoles)) {
+	if (!access) {
 		return {
 			error: 'Доступ запрещён',
 			res: null,
