@@ -149,20 +149,6 @@
       "content": "Vjqqnvjsflkcjnmvnjakrjvnlakrvm"
     },
     {
-      "id": "ddb4",
-      "author_id": "eeed",
-      "post_id": "001",
-      "published_at": "2055-03-31 10:42",
-      "content": "jfnklskvmkl"
-    },
-    {
-      "id": "5c5a",
-      "author_id": "eeed",
-      "post_id": "001",
-      "published_at": "2040-12-29 07:45",
-      "content": "vnjklslksdlda"
-    },
-    {
       "id": "d748",
       "author_id": "eeed",
       "post_id": "001",
@@ -203,6 +189,17 @@
     {
       "id": "a198",
       "hash": "0.21427279539544752395840987446717917919158935546875",
+      "user": {
+        "id": "eeed",
+        "login": "maria",
+        "registeredAt": "2037-12-27 02:23",
+        "password": "101010",
+        "roleId": 0
+      }
+    },
+    {
+      "id": "58c5",
+      "hash": "0.09129766388404803034717360787908546626567840576172",
       "user": {
         "id": "eeed",
         "login": "maria",

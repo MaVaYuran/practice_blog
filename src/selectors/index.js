@@ -3,3 +3,7 @@ export * from './select-user-login';
 export * from './select-user-session';
 export * from './select-user-id';
 export * from './select-post';
+export * from './select-modal-cancel';
+export * from './select-modal-confirm';
+export * from './select-modal-text';
+export * from './select-modal-is-open';
