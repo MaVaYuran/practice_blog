@@ -11,3 +11,4 @@ export * from './get-post';
 export * from './get-comments';
 export * from './create-comment';
 export * from './set-user-role';
+export * from './update-post';

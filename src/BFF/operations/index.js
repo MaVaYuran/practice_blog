@@ -8,3 +8,4 @@ export * from './update-user-role';
 export * from './remove-user';
 export * from './remove-post-comment';
 export * from './add-comment';
+export * from './save-updated-post';

@@ -1,8 +1,10 @@
-import styled from 'styled-components';
 import { Icon } from '../../../../components';
+import { useNavigate } from 'react-router';
+import styled from 'styled-components';
 
 const PostContainerContainer = ({ className, post }) => {
-	const { title, publishedAt, imageUrl, content } = post;
+	const { id, title, publishedAt, imageUrl, content } = post;
+	const navigate = useNavigate();
 
 	return (
 		<div className={className}>
@@ -14,7 +16,11 @@ const PostContainerContainer = ({ className, post }) => {
 					{publishedAt}
 				</div>
 				<div className="buttons">
-					<Icon id="fa-pencil-square-o" margin="8px 20px 0 0" />
+					<Icon
+						id="fa-pencil-square-o"
+						margin="8px 20px 0 0"
+						onClick={() => navigate(`/posts/${id}/edit`)}
+					/>
 					<Icon id="fa-trash-o" margin="8px 0 0" />
 				</div>
 			</div>

@@ -9,6 +9,7 @@ import {
 	fetchPost,
 	addComment,
 	removePostComment,
+	saveUpdatedPost,
 } from './operations';
 
 export const server = {
@@ -22,4 +23,5 @@ export const server = {
 	fetchPost,
 	addComment,
 	removePostComment,
+	saveUpdatedPost,
 };
