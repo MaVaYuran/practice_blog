@@ -3,7 +3,7 @@ import { ACTION_TYPE } from '../actions';
 const postInitialState = {
 	id: '',
 	title: '',
-	imageUrl: null,
+	imageUrl: '',
 	content: '',
 	publishedAt: '',
 	comments: [],
@@ -16,6 +16,9 @@ export const postReducer = (state = postInitialState, action) => {
 				...state,
 				...action.payload,
 			};
+		}
+		case ACTION_TYPE.RESET_POST_DATA: {
+			return postInitialState;
 		}
 		default:
 			return state;

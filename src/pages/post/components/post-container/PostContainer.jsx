@@ -1,10 +1,28 @@
+import { useDispatch } from 'react-redux';
 import { Icon } from '../../../../components';
 import { useNavigate } from 'react-router';
 import styled from 'styled-components';
+import { CLOSE_MODAL, openModal, removePostAsync } from '../../../../actions';
+import { useServerRequest } from '../../../../hooks/use-server-request';
 
 const PostContainerContainer = ({ className, post }) => {
 	const { id, title, publishedAt, imageUrl, content } = post;
 	const navigate = useNavigate();
+	const dispatch = useDispatch();
+	const requestServer = useServerRequest();
+
+	const onPostRemove = (id) => {
+		dispatch(
+			openModal({
+				text: 'Удалить пост?',
+				onConfirm: () => {
+					dispatch(removePostAsync(requestServer, id)).then(() => navigate('/'));
+					dispatch(CLOSE_MODAL);
+				},
+				onCancel: () => dispatch(CLOSE_MODAL),
+			}),
+		);
+	};
 
 	return (
 		<div className={className}>
@@ -12,7 +30,7 @@ const PostContainerContainer = ({ className, post }) => {
 			<h2>{title}</h2>
 			<div className="content-panel">
 				<div className="published-at">
-					<Icon id="fa-calendar-o" margin="0 10px 0 0" />
+					<Icon id="fa-calendar-o" margin="0 10px 0 0" inactive="true" />
 					{publishedAt}
 				</div>
 				<div className="buttons">
@@ -21,7 +39,7 @@ const PostContainerContainer = ({ className, post }) => {
 						margin="8px 20px 0 0"
 						onClick={() => navigate(`/posts/${id}/edit`)}
 					/>
-					<Icon id="fa-trash-o" margin="8px 0 0" />
+					<Icon id="fa-trash-o" margin="8px 0 0" onClick={() => onPostRemove(id)} />
 				</div>
 			</div>
 			<div className="post-text">{content}</div>

@@ -1,4 +1,5 @@
 export * from './add-user';
+export * from './add-post';
 export * from './add-session';
 export * from './get-user';
 export * from './get-users';
@@ -6,6 +7,7 @@ export * from './get-roles';
 export * from './get-session';
 export * from './delete-user';
 export * from './delete-session';
+export * from './delete-post';
 export * from './delete-comment';
 export * from './get-post';
 export * from './get-comments';

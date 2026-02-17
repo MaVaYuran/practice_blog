@@ -7,5 +7,6 @@ export * from './fetch-post';
 export * from './update-user-role';
 export * from './remove-user';
 export * from './remove-post-comment';
+export * from './remove-post';
 export * from './add-comment';
-export * from './save-updated-post';
+export * from './save-post';

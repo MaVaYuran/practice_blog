@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import { Icon, Input } from '../../../../components';
-import { useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { sanitizeContent } from './utils/sanitize-content';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -11,42 +11,57 @@ const PostFormContainer = ({
 	className,
 	post: { id, title, imageUrl, content, publishedAt },
 }) => {
-	const imageRef = useRef(null);
-	const titleRef = useRef(null);
+	const [imageUrlValue, setImageUrlValue] = useState(imageUrl);
+	const [titleValue, setTitleValue] = useState(title);
 	const contentRef = useRef(null);
+
+	useLayoutEffect(() => {
+		setImageUrlValue(imageUrl);
+		setTitleValue(title);
+	}, [imageUrl, title]);
 
 	const dispatch = useDispatch();
 	const navigate = useNavigate();
 	const requestServer = useServerRequest();
 
 	const onSave = () => {
-		const newImageUrl = imageRef.current.value;
-		const newTitle = titleRef.current.value;
 		const newContent = sanitizeContent(contentRef.current.innerHTML);
 
 		dispatch(
 			saveUpdatedPostAsync(requestServer, {
 				id,
-				imageUrl: newImageUrl,
-				title: newTitle,
+				imageUrl: imageUrlValue,
+				title: titleValue,
 				content: newContent,
 			}),
-		).then(() => navigate(`/posts/${id}`));
+		).then(({ id }) => navigate(`/posts/${id}`));
 	};
 
 	return (
 		<div className={className}>
-			<Input ref={imageRef} defaultValue={imageUrl} placeholder="Изображение..." />
-			<Input ref={titleRef} defaultValue={title} placeholder="Заголовок..." />
+			<Input
+				value={imageUrlValue}
+				placeholder="Изображение..."
+				onChange={({ target }) => setImageUrlValue(target.value)}
+			/>
+			<Input
+				value={titleValue}
+				placeholder="Заголовок..."
+				onChange={({ target }) => setTitleValue(target.value)}
+			/>
 
 			<div className="content-panel">
 				<div className="published-at">
-					<Icon id="fa-calendar-o" margin="0 7px 0 0 " size="18px" onClick={() => {}} />
+					{publishedAt && (
+						<Icon id="fa-calendar-o" margin="0 7px 0 0 " size="18px" onClick={() => {}} />
+					)}
 					{publishedAt}
 				</div>
 				<div className="buttons">
-					<Icon id="fa-floppy-o" size="21px" margin="0 10px 0 0" onClick={onSave} />
-					<Icon id="fa-trash -o" size="21px" onClick={() => {}} />
+					<Icon id="fa-floppy-o" size="21px" onClick={onSave} />
+					{publishedAt && (
+						<Icon id="fa-trash -o" size="21px" onClick={() => {}} margin="0 0 0 10px" />
+					)}
 				</div>
 			</div>
 			<div
@@ -92,6 +107,8 @@ export const PostForm = styled(PostFormContainer)`
 	}
 
 	& .post-text {
+		min-height: 80px;
+		border: 1px solid black;
 		font-size: 18px;
 		white-space: pre-line;
 	}
