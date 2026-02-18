@@ -15,6 +15,7 @@ const CommentsContainer = ({ className, comments, postId }) => {
 	const requestServer = useServerRequest();
 
 	const onNewCommentAdd = (userId, postId, content) => {
+		console.log('Content', content);
 		dispatch(addCommentAsync(requestServer, userId, postId, content));
 		setNewComment('');
 	};

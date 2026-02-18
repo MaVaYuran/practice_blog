@@ -49,4 +49,5 @@ export const Footer = styled(FooterContainer)`
 	padding: 20px 40px;
 	background-color: #efefef;
 	font-weight: bold;
+	z-index: 20;
 `;

@@ -4,6 +4,7 @@ export * from './add-session';
 export * from './get-user';
 export * from './get-users';
 export * from './get-roles';
+export * from './get-posts';
 export * from './get-session';
 export * from './delete-user';
 export * from './delete-session';
