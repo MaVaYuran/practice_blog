@@ -33,7 +33,6 @@ const PostCardContainer = ({
 };
 
 export const PostCard = styled(PostCardContainer)`
-	position: relative;
 	display: flex;
 	flex-direction: column;
 	width: 280px;
