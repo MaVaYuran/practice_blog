@@ -8,7 +8,7 @@ import { useDispatch } from 'react-redux';
 
 const Page = styled.div`
 	flex: 1;
-	padding: 120px 0 20px;
+	padding: 120px 0;
 	overflow-y: auto;
 `;
 
@@ -17,7 +17,6 @@ const AppColumn = styled.div`
 	flex-direction: column;
 	justify-content: space-between;
 	min-height: 100vh;
-
 	width: 1000px;
 	margin: 0 auto;
 	background-color: #efefef;

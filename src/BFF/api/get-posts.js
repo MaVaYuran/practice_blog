@@ -1,14 +1,18 @@
 import { transformPost } from '../transformers';
 
-export const getPosts = (page, limit) =>
-	fetch(`http://localhost:3000/posts?_page=${page}&_per_page=${limit}`)
-		.then((loadedData) => loadedData.json())
-		.then((responce) => {
-			const posts = responce.data;
-			const lastPage = responce.last;
+export const getPosts = async (searchPhrase, page, limit) => {
+	let url = `http://localhost:3000/posts?_page=${page}&_limit=${limit}`;
 
-			if (!posts) return { posts: [], lastPage: 1 };
-			const trPosts = posts.map((post) => transformPost(post));
+	if (searchPhrase) {
+		url += `&title_like=${searchPhrase}`;
+	}
 
-			return { posts: trPosts, lastPage };
-		});
+	const responce = await fetch(url);
+
+	const totalCount = responce.headers.get('X-Total-Count');
+	const lastPage = Math.ceil(totalCount / limit);
+	const posts = await responce.json();
+
+	const trPosts = posts.map((post) => transformPost(post));
+	return { posts: trPosts, lastPage };
+};

@@ -17,7 +17,6 @@ export const addComment = async (hash, userId, postId, content) => {
 
 	const post = await getPost(postId);
 	const comments = await getComments(postId);
-	console.log('addComment', comments);
 
 	return {
 		error: null,

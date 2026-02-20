@@ -2,9 +2,9 @@ import { getComments, getPosts } from '../api';
 
 import { getCommentsCount } from '../utils/get-comments-count';
 
-export const fetchPosts = async (page, limit) => {
+export const fetchPosts = async (searchPhrase, page, limit) => {
 	const [{ posts, lastPage }, comments] = await Promise.all([
-		getPosts(page, limit),
+		getPosts(searchPhrase, page, limit),
 		getComments(),
 	]);
 

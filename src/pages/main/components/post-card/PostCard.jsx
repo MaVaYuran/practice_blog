@@ -36,7 +36,7 @@ export const PostCard = styled(PostCardContainer)`
 	display: flex;
 	flex-direction: column;
 	width: 280px;
-	margin-top: 20px;
+
 	background-color: white;
 	border: 1px solid #222;
 

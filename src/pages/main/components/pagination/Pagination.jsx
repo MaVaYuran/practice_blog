@@ -11,8 +11,12 @@ const PaginationContainer = ({ className, setPage, page, lastPage }) => {
 				&lt;
 			</Button>
 			<div className="current-page">Страница: {page}</div>
-			<Button onClick={() => setPage(page + 1)}>&gt;</Button>
-			<Button onClick={() => setPage(lastPage)}>В конец</Button>
+			<Button onClick={() => setPage(page + 1)} disabled={page === lastPage}>
+				&gt;
+			</Button>
+			<Button onClick={() => setPage(lastPage)} disabled={page === lastPage}>
+				В конец
+			</Button>
 		</div>
 	);
 };
