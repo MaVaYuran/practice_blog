@@ -1,33 +1,44 @@
-import styled from 'styled-components';
 import { UserRow, TableRow } from './components';
 import { useServerRequest } from '../../hooks/use-server-request';
 import { useEffect, useState } from 'react';
-import { Content } from '../../components';
+import { PrivateContent } from '../../components';
 import { ROLE } from '../../constants/role';
+import { checkAccess } from '../../uitls/check-access';
+import { useSelector } from 'react-redux';
+import { selectUserRole } from '../../selectors';
+import styled from 'styled-components';
 
 const UsersContainer = ({ className }) => {
 	const [roles, setRoles] = useState([]);
 	const [users, setUsers] = useState([]);
 	const [errorMessage, setErrorMessage] = useState(null);
 	const [shouldUpdateUserList, setShouldUpdateUserList] = useState(false);
+	const userRole = useSelector(selectUserRole);
 
 	const requestServer = useServerRequest();
 
 	useEffect(() => {
-		Promise.all([requestServer('fetchRoles'), requestServer('fetchUsers')]).then(
-			([rolesRes, usersRes]) => {
-				if (rolesRes.error || usersRes.error) {
-					setErrorMessage(rolesRes.error || usersRes.error);
+		if (!checkAccess([ROLE.ADMIN], userRole)) {
+			return;
+		}
+		Promise.all([requestServer('fetchUsers'), requestServer('fetchRoles')]).then(
+			([usersRes, rolesRes]) => {
+				if (usersRes.error || rolesRes.error) {
+					setErrorMessage(usersRes.error || rolesRes.error);
 					return;
 				}
 
-				setRoles(rolesRes.res);
 				setUsers(usersRes.res);
+				setRoles(rolesRes.res);
 			},
 		);
-	}, [requestServer, shouldUpdateUserList]);
+	}, [requestServer, shouldUpdateUserList, userRole]);
 
 	const onUserRemove = (userId) => {
+		if (!checkAccess([ROLE.ADMIN], userRole)) {
+			return;
+		}
+
 		requestServer('removeUser', userId).then(() => {
 			setShouldUpdateUserList(!shouldUpdateUserList);
 		});
@@ -35,7 +46,7 @@ const UsersContainer = ({ className }) => {
 
 	return (
 		<div className={className}>
-			<Content error={errorMessage}>
+			<PrivateContent access={[ROLE.ADMIN]} serverError={errorMessage}>
 				<h2>Пользователи</h2>
 				<div>
 					<TableRow>
@@ -55,7 +66,7 @@ const UsersContainer = ({ className }) => {
 						/>
 					))}
 				</div>
-			</Content>
+			</PrivateContent>
 		</div>
 	);
 };

@@ -14,8 +14,6 @@ const UserRowContainer = ({
 	onUserRemove,
 }) => {
 	const requestServer = useServerRequest();
-	console.log('roles', roles);
-
 	const [selectRoleId, setSelectRoleId] = useState(userRoleId);
 	const [initialRoleId, setInitialRoleId] = useState(userRoleId);
 

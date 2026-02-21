@@ -1,10 +1,11 @@
 import { Route, Routes } from 'react-router';
-import { Header, Footer, Modal } from './components';
+import { Header, Footer, Modal, Error } from './components';
 import { Authorization, Registration, Users, Post, Main } from './pages';
-import styled from 'styled-components';
 import { useLayoutEffect } from 'react';
 import { setUser } from './actions';
+import { ERROR } from './constants/error';
 import { useDispatch } from 'react-redux';
+import styled from 'styled-components';
 
 const Page = styled.div`
 	flex: 1;
@@ -49,7 +50,7 @@ function Blog() {
 					<Route path="/post" element={<Post />} />
 					<Route path="/posts/:id" element={<Post />} />
 					<Route path="/posts/:id/edit" element={<Post />} />
-					<Route path="*" element={<div>Error</div>} />
+					<Route path="*" element={<Error error={ERROR.PAGE_NOT_EXISTS} />} />
 				</Routes>
 			</Page>
 			<Footer />

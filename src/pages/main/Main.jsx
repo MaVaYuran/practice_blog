@@ -3,7 +3,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { PostCard, Pagination, Search } from './components';
 import styled from 'styled-components';
 import { useServerRequest } from '../../hooks/use-server-request';
-import { PAGINATION_LIMIT } from '../../BFF/constants/pagination-limit';
+import { PAGINATION_LIMIT } from '../../constants/pagination-limit';
 import { debounce } from './utils/debounce';
 
 const MainContainer = ({ className }) => {
