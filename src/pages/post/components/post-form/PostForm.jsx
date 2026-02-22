@@ -58,7 +58,7 @@ const PostFormContainer = ({
 					{publishedAt}
 				</div>
 				<div className="buttons">
-					<Icon id="fa-floppy-o" size="21px" onClick={onSave} />
+					<Icon id="fa-floppy-o" size="21px" onClick={onSave} margin="0 10px 0 0" />
 					{publishedAt && (
 						<Icon id="fa-trash -o" size="21px" onClick={() => {}} margin="0 0 0 10px" />
 					)}

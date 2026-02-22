@@ -1,15 +1,19 @@
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Icon } from '../../../../components';
 import { useNavigate } from 'react-router';
 import styled from 'styled-components';
 import { CLOSE_MODAL, openModal, removePostAsync } from '../../../../actions';
 import { useServerRequest } from '../../../../hooks/use-server-request';
+import { selectUserRole } from '../../../../selectors';
+import { ROLE } from '../../../../constants/role';
+import { checkAccess } from '../../../../uitls/check-access';
 
 const PostContainerContainer = ({ className, post }) => {
 	const { id, title, publishedAt, imageUrl, content } = post;
 	const navigate = useNavigate();
 	const dispatch = useDispatch();
 	const requestServer = useServerRequest();
+	const userRole = useSelector(selectUserRole);
 
 	const onPostRemove = (id) => {
 		dispatch(
@@ -23,6 +27,7 @@ const PostContainerContainer = ({ className, post }) => {
 			}),
 		);
 	};
+	const isAdmin = checkAccess([ROLE.ADMIN], userRole);
 
 	return (
 		<div className={className}>
@@ -33,14 +38,16 @@ const PostContainerContainer = ({ className, post }) => {
 					<Icon id="fa-calendar-o" margin="0 10px 0 0" inactive="true" />
 					{publishedAt}
 				</div>
-				<div className="buttons">
-					<Icon
-						id="fa-pencil-square-o"
-						margin="8px 20px 0 0"
-						onClick={() => navigate(`/posts/${id}/edit`)}
-					/>
-					<Icon id="fa-trash-o" margin="8px 0 0" onClick={() => onPostRemove(id)} />
-				</div>
+				{isAdmin && (
+					<div className="buttons">
+						<Icon
+							id="fa-pencil-square-o"
+							margin="8px 20px 0 0"
+							onClick={() => navigate(`/posts/${id}/edit`)}
+						/>
+						<Icon id="fa-trash-o" margin="8px 0 0" onClick={() => onPostRemove(id)} />
+					</div>
+				)}
 			</div>
 			<div className="post-text">{content}</div>
 		</div>

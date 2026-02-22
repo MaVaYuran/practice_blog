@@ -296,20 +296,6 @@
       "content": "One more comment\n"
     },
     {
-      "id": "958d",
-      "author_id": "eeed",
-      "post_id": "003",
-      "published_at": "2040-12-13 01:09",
-      "content": "tgjklotkimkl;bg"
-    },
-    {
-      "id": "16e0",
-      "author_id": "eeed",
-      "post_id": "003",
-      "published_at": "2032-11-06 08:33",
-      "content": "grnjlkmvklfvme;lrfg"
-    },
-    {
       "id": "c2db",
       "author_id": "eeed",
       "post_id": "003",
@@ -322,11 +308,32 @@
       "post_id": "008",
       "published_at": "2043-06-30 22:08",
       "content": "First comment here"
+    },
+    {
+      "author_id": "oo58",
+      "post_id": "001",
+      "published_at": "2056-12-07 20:12",
+      "content": "Comment from Nikita",
+      "id": "9n2ydPp"
+    },
+    {
+      "author_id": "oo58",
+      "post_id": "001",
+      "published_at": "2052-05-13 23:14",
+      "content": "Again comment from Nikita",
+      "id": "uRtLftC"
+    },
+    {
+      "author_id": "oo58",
+      "post_id": "003",
+      "published_at": "2032-04-29 07:32",
+      "content": "Hello world",
+      "id": "0Qzv8hv"
     }
   ],
   "sessions": [
     {
-      "hash": "0.84655234540336377069280615614843554794788360595703",
+      "hash": "0.95765496805760152998487910736002959311008453369141",
       "user": {
         "id": "eeed",
         "login": "maria",
