@@ -8,6 +8,8 @@ export const fetchPosts = async (searchPhrase, page, limit) => {
 		getComments(),
 	]);
 
+	console.log('posts', posts);
+
 	return {
 		error: null,
 		res: {

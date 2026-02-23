@@ -1,4 +1,3 @@
-import styled from 'styled-components';
 import { Icon } from '../../../../../components';
 import { useDispatch, useSelector } from 'react-redux';
 import { useServerRequest } from '../../../../../hooks/use-server-request';
@@ -6,6 +5,8 @@ import { CLOSE_MODAL, openModal, removeCommentAsync } from '../../../../../actio
 import { checkAccess } from '../../../../../uitls/check-access';
 import { ROLE } from '../../../../../constants/role';
 import { selectUserRole } from '../../../../../selectors';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
 
 const CommentContainer = ({ className, postId, id, author, content, publishedAt }) => {
 	const dispatch = useDispatch();
@@ -77,3 +78,11 @@ export const Comment = styled(CommentContainer)`
 		display: flex;
 	}
 `;
+
+Comment.propTypes = {
+	posIid: PropTypes.string.isRequired,
+	id: PropTypes.string.isRequired,
+	author: PropTypes.string.isRequired,
+	content: PropTypes.string.isRequired,
+	publishedAt: PropTypes.string.isRequired,
+};

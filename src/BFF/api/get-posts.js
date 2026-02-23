@@ -7,12 +7,14 @@ export const getPosts = async (searchPhrase, page, limit) => {
 		url += `&title_like=${searchPhrase}`;
 	}
 
-	const responce = await fetch(url);
+	const response = await fetch(url);
+	console.log('responce', response);
 
-	const totalCount = responce.headers.get('X-Total-Count');
+	const totalCount = response.headers.get('X-Total-Count');
 	const lastPage = Math.ceil(totalCount / limit);
-	const posts = await responce.json();
+	const posts = await response.json();
 
 	const trPosts = posts.map((post) => transformPost(post));
+	console.log('transformPost', trPosts);
 	return { posts: trPosts, lastPage };
 };

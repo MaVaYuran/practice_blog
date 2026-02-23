@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+// import PropTypes from 'prop-types';
 import { Icon, Input } from '../../../../components';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { sanitizeContent } from './utils/sanitize-content';
@@ -6,6 +6,8 @@ import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { saveUpdatedPostAsync } from '../../../../actions';
 import { useServerRequest } from '../../../../hooks/use-server-request';
+import styled from 'styled-components';
+import { PROP_TYPE } from '../../../../constants/prop-type';
 
 const PostFormContainer = ({
 	className,
@@ -113,3 +115,6 @@ export const PostForm = styled(PostFormContainer)`
 		white-space: pre-line;
 	}
 `;
+PostForm.propTypes = {
+	post: PROP_TYPE.POST.isRequired,
+};

@@ -1,8 +1,10 @@
 import { Icon } from '../../../../components';
 import { TableRow } from '../table-row/TableRow';
-import styled from 'styled-components';
 import { useState } from 'react';
 import { useServerRequest } from '../../../../hooks/use-server-request';
+import PropTypes from 'prop-types';
+import { PROP_TYPE } from '../../../../constants/prop-type.js';
+import styled from 'styled-components';
 
 const UserRowContainer = ({
 	className,
@@ -62,3 +64,11 @@ export const UserRow = styled(UserRowContainer)`
 		height: 30px;
 	}
 `;
+UserRow.propTypes = {
+	id: PropTypes.string.isRequired,
+	login: PropTypes.string.isRequired,
+	registeredAt: PropTypes.string.isRequired,
+	roleId: PROP_TYPE.ROLE_ID.isRequired,
+	roles: PropTypes.arrayOf(PROP_TYPE.ROLE).isRequired,
+	onUserRemove: PropTypes.func.isRequired,
+};

@@ -1,5 +1,6 @@
-import styled from 'styled-components';
+import PropTypes from 'prop-types';
 import { Icon, Input } from '../../../../components';
+import styled from 'styled-components';
 
 const SearchContainer = ({ className, searchPhrase, onChange }) => {
 	return (
@@ -24,3 +25,7 @@ export const Search = styled(SearchContainer)`
 		padding-right: 36px;
 	}
 `;
+Search.propTypes = {
+	searchPhrase: PropTypes.string,
+	onChange: PropTypes.func.isRequired,
+};

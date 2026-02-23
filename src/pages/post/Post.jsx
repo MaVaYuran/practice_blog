@@ -6,9 +6,9 @@ import { useServerRequest } from '../../hooks/use-server-request';
 import { loadPostAsync, RESET_POST_DATA } from '../../actions';
 import { PostContainer, Comments, PostForm } from './components';
 import { Error } from '../../components';
-import styled from 'styled-components';
 import { PrivateContent } from '../../components/private-content/PrivateContent';
 import { ROLE } from '../../constants/role';
+import styled from 'styled-components';
 
 const PostContain = ({ className }) => {
 	const [error, setError] = useState(null);

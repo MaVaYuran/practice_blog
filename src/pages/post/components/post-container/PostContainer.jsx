@@ -1,12 +1,14 @@
+import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
 import { Icon } from '../../../../components';
 import { useNavigate } from 'react-router';
-import styled from 'styled-components';
 import { CLOSE_MODAL, openModal, removePostAsync } from '../../../../actions';
 import { useServerRequest } from '../../../../hooks/use-server-request';
 import { selectUserRole } from '../../../../selectors';
 import { ROLE } from '../../../../constants/role';
 import { checkAccess } from '../../../../uitls/check-access';
+import styled from 'styled-components';
+import { PROP_TYPE } from '../../../../constants/prop-type';
 
 const PostContainerContainer = ({ className, post }) => {
 	const { id, title, publishedAt, imageUrl, content } = post;
@@ -88,3 +90,7 @@ export const PostContainer = styled(PostContainerContainer)`
 		font-size: 18px;
 	}
 `;
+
+PostContainer.propTypes = {
+	post: PROP_TYPE.POST.isRequired,
+};

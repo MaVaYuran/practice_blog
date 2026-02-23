@@ -1,6 +1,6 @@
+import PropTypes from 'prop-types';
 import { useState } from 'react';
 import { Comment } from './components';
-import styled from 'styled-components';
 import { Icon } from '../../../../components';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectUserId, selectUserRole } from '../../../../selectors';
@@ -8,6 +8,8 @@ import { useServerRequest } from '../../../../hooks/use-server-request';
 import { addCommentAsync } from '../../../../actions';
 import { ROLE } from '../../../../constants/role';
 import { checkAccess } from '../../../../uitls/check-access';
+import styled from 'styled-components';
+import { PROP_TYPE } from '../../../../constants/prop-type';
 
 const CommentsContainer = ({ className, comments, postId }) => {
 	const [newComment, setNewComment] = useState('');
@@ -76,3 +78,7 @@ export const Comments = styled(CommentsContainer)`
 		font-size: 18px;
 	}
 `;
+Comments.propTypes = {
+	comments: PropTypes.arrayOf(PROP_TYPE.COMMENT).isRequired,
+	postId: PropTypes.string.isRequired,
+};
